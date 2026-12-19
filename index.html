@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page scale properly on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projectile Motion Simulator</title>
+
+  <!-- Connect our CSS file (the look of the page) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 1. TITLE ===== -->
+  <header>
+    <h1>Projectile Motion Simulator</h1>
+    <p>Change the launch speed and angle, then watch how the projectile flies.</p>
+  </header>
+
+  <main>
+
+    <!-- ===== 2. SIMULATION AREA ===== -->
+    <!-- The canvas is the "drawing board" where JavaScript will draw the projectile -->
+    <section class="card">
+      <canvas id="simCanvas" width="900" height="450"></canvas>
+    </section>
+
+    <!-- ===== 3. CONTROLS AND RESULTS (side by side on big screens) ===== -->
+    <div class="two-columns">
+
+      <!-- Sliders and buttons -->
+      <section class="card">
+        <h2>Controls</h2>
+
+        <div class="control">
+          <label for="velocitySlider">
+            Initial Velocity: <span id="velocityValue">30</span> m/s
+          </label>
+          <input type="range" id="velocitySlider" min="1" max="100" value="30">
+        </div>
+
+        <div class="control">
+          <label for="angleSlider">
+            Launch Angle: <span id="angleValue">45</span>&deg;
+          </label>
+          <input type="range" id="angleSlider" min="1" max="90" value="45">
+        </div>
+
+        <div class="control">
+          <label for="gravitySlider">
+            Gravity: <span id="gravityValue">9.81</span> m/s&sup2;
+          </label>
+          <input type="range" id="gravitySlider" min="1" max="25" step="0.01" value="9.81">
+        </div>
+
+        <div class="buttons">
+          <button id="startButton" class="btn btn-primary">Start</button>
+          <button id="pauseButton" class="btn btn-secondary">Pause</button>
+          <button id="resetButton" class="btn btn-secondary">Reset</button>
+        </div>
+      </section>
+
+      <!-- Calculated results -->
+      <section class="card">
+        <h2>Results</h2>
+
+        <div class="result">
+          <span class="result-label">Maximum Height</span>
+          <span class="result-value"><span id="maxHeight">--</span> m</span>
+        </div>
+
+        <div class="result">
+          <span class="result-label">Time of Flight</span>
+          <span class="result-value"><span id="timeOfFlight">--</span> s</span>
+        </div>
+
+        <div class="result">
+          <span class="result-label">Horizontal Range</span>
+          <span class="result-value"><span id="range">--</span> m</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===== 4. PHYSICS EXPLANATION ===== -->
+    <section class="card">
+      <h2>The Physics Behind It</h2>
+      <p>
+        Once launched, the projectile moves sideways at a constant speed
+        (no air resistance) while gravity pulls it down. Together,
+        these two motions create a curved, parabolic path.
+      </p>
+
+      <div class="equations">
+        <div class="equation"><strong>Horizontal velocity:</strong> Vx = V&#8320; &times; cos(&theta;)</div>
+        <div class="equation"><strong>Vertical velocity:</strong> Vy = V&#8320; &times; sin(&theta;)</div>
+        <div class="equation"><strong>Horizontal position:</strong> x = V&#8320; &times; cos(&theta;) &times; t</div>
+        <div class="equation"><strong>Vertical position:</strong> y = V&#8320; &times; sin(&theta;) &times; t &minus; &frac12; g t&sup2;</div>
+        <div class="equation"><strong>Maximum height:</strong> H = (V&#8320; sin&theta;)&sup2; / (2g)</div>
+        <div class="equation"><strong>Time of flight:</strong> T = 2 V&#8320; sin&theta; / g</div>
+        <div class="equation"><strong>Range:</strong> R = V&#8320;&sup2; sin(2&theta;) / g</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Built with HTML, CSS and JavaScript</p>
+  </footer>
+
+  <!-- Connect our JavaScript file (the behavior of the page).
+       It goes at the bottom so the page elements exist before the script runs. -->
+  <script src="script.js"></script>
+</body>
+</html>
